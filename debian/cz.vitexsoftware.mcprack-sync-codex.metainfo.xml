@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>cz.vitexsoftware.mcprack-sync-codex</id>
+  <name>mcprack-sync-codex</name>
+  <summary>Set up OpenAI Codex from mcprack: MCP servers and skills</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="cz.vitexsoftware">
+    <name>VitexSoftware</name>
+  </developer>
+  <releases>
+    <release version="1.0.0" date="2026-12-23"/>
+  </releases>
+  <description>
+    <p>
+      Fetches the user's MCP server selection from a mcprack catalog and merges
+      it into the OpenAI Codex configuration, together with the selected Agent
+      Skills. An optional systemd user timer keeps the configuration up to date
+      hourly.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/VitexSoftware/mcprack-sync-codex</url>
+  <provides>
+    <binary>mcprack-sync-codex</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>Development</category>
+  </categories>
+</component>

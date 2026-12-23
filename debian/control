@@ -1,0 +1,31 @@
+Source: mcprack-sync-codex
+Section: utils
+Priority: optional
+Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+Standards-Version: 4.7.0
+Homepage: https://github.com/VitexSoftware/mcprack-sync-codex
+Vcs-Git: https://github.com/VitexSoftware/mcprack-sync-codex.git
+Vcs-Browser: https://github.com/VitexSoftware/mcprack-sync-codex
+Rules-Requires-Root: no
+
+Package: mcprack-sync-codex
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-mcprack-client (>= 1.6.0),
+ python3-tomlkit (>= 0.11),
+Description: set up OpenAI Codex from mcprack: MCP servers and skills
+ Fetches the user's selected MCP servers from a mcprack instance and merges
+ them into OpenAI Codex's config.toml, stores the access token in Codex' .env
+ and writes the selected Agent Skills. Comments and the user's own settings in
+ config.toml are preserved. Honours CODEX_HOME. Includes an optional systemd
+ user timer.
+ .
+ Enhances OpenAI Codex, which is installed separately.
