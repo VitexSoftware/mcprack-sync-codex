@@ -19,10 +19,10 @@ Architecture: all
 Depends:
  ${misc:Depends},
  ${python3:Depends},
- python3-mcprack-client (>= 1.6.0),
+ python3-mcprack-client (>= 1.8.0),
  python3-tomlkit (>= 0.11),
 Description: set up OpenAI Codex from mcprack: MCP servers and skills
- Fetches the user's selected MCP servers from a mcprack instance and merges
+ Fetches the server groups the user chose from a mcprack instance and merges
  them into OpenAI Codex's config.toml, stores the access token in Codex' .env
  and writes the selected Agent Skills. Comments and the user's own settings in
  config.toml are preserved. Honours CODEX_HOME. Includes an optional systemd

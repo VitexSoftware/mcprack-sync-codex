@@ -75,10 +75,6 @@ class Sync:
         return 0
 
 
-def _switches_group(argv: list[str]) -> bool:
-    return any(arg == "--preset" or arg.startswith("--preset=") for arg in argv)
-
-
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     sync = Sync()
@@ -97,8 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         resolve_config_path=config_path,
         argv=argv,
         extra_keys=frozenset({"bearer_token_env_var", "enabled"}),
-        # Switching a server group has to be able to turn a server on again.
-        keep_local_keys=KEEP_LOCAL - {"enabled"} if _switches_group(argv) else KEEP_LOCAL,
+        keep_local_keys=KEEP_LOCAL,
         load_config=tomlio.load,
         write_config=tomlio.write,
         prepare_remote=sync.prepare,

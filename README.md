@@ -38,7 +38,7 @@ Settings live in `~/.config/mcprack/client.env` (shared with the other
 
 ```bash
 mcprack-sync-codex sync
-mcprack-sync-codex sync --preset NAME   # switch a server group on
+mcprack-sync-codex sync --group NAME    # register this server group
 mcprack-sync-codex sync --dry-run
 mcprack-sync-codex status
 ```
@@ -48,7 +48,7 @@ Restart Codex after a sync.
 - Only the `mcp_servers` entries mcprack manages are touched; your own servers
   stay. On a managed entry, what *you* set - `enabled`, `required`, timeouts,
   `enabled_tools`, `disabled_tools`, approval modes, `tools`, `scopes`,
-  `oauth` - is kept. `--preset` decides `enabled` again.
+  `oauth` - is kept. `--group` decides `enabled` again.
 - Comments, order and all other tables in `config.toml` are preserved. Comment
   lines directly after a server that gets removed, before the next table, belong
   to it and go with it (the previous file stays in `config.toml.bak`).
@@ -66,6 +66,20 @@ Restart Codex after a sync.
 A skill directory you made yourself is never overwritten or removed. Skip skills
 with `sync --no-skills`. Scripts inside skills are programs your agent may run,
 so they are synced only after `mcprack-sync-codex configure --allow-skill-scripts`.
+
+## Server groups
+
+Only the mcprack server groups you choose are registered, one entry
+`mcprack-<group>` per group (create groups at `<mcprack>/groups`).
+
+```bash
+mcprack-sync-codex sync                 # asks which groups, then for confirmation
+mcprack-sync-codex sync --group NAME    # no questions; repeatable
+```
+
+The choice is remembered. Unattended runs use it and never add a group by
+themselves; without a confirmed choice they change nothing. After a sync in a
+terminal you are offered the hourly systemd user timer.
 
 ## Automatic updates
 
