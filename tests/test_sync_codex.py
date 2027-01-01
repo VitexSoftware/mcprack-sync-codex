@@ -4,10 +4,14 @@ import os
 import json
 import stat
 import threading
-import tomllib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
+
+try:
+    import tomllib
+except ImportError:  # Python 3.10
+    import tomli as tomllib
 
 from mcprack_client import config as client_config
 from mcprack_client.write import file_signature
@@ -68,6 +72,7 @@ def env(tmp_path, monkeypatch):
     home.mkdir()
     monkeypatch.setenv("CODEX_HOME", str(home))
     monkeypatch.setenv("HOME", str(tmp_path / "user"))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path / "user"))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     monkeypatch.setattr(client_config, "system_config_path", lambda: tmp_path / "none")
