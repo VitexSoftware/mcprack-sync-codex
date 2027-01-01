@@ -15,7 +15,7 @@ SERVERS = "mcp_servers"
 
 
 def _parse(path: Path):
-    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    text = path.read_text(encoding="utf-8-sig") if path.is_file() else ""
     try:
         return tomlkit.parse(text)
     except TOMLKitError as exc:

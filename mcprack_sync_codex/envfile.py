@@ -26,7 +26,7 @@ def read_env(path: Path) -> dict[str, str]:
     if not path.is_file():
         return {}
     values = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         match = _LINE.fullmatch(line)
         if match:
             values[match.group(1)] = _unquote(match.group(2))
@@ -44,7 +44,7 @@ def set_env(path: Path, values: dict[str, str], *, dry_run: bool = False) -> lis
     if not changed or dry_run:
         return changed
     lines, done = [], set()
-    for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
+    for line in path.read_text(encoding="utf-8-sig").splitlines() if path.is_file() else []:
         match = _LINE.fullmatch(line)
         name = match.group(1) if match else None
         if name in changed:

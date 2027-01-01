@@ -87,6 +87,35 @@ terminal you are offered the hourly systemd user timer.
 systemctl --user enable --now mcprack-sync-codex.timer
 ```
 
+## Windows
+
+In PowerShell:
+
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+Then in a new PowerShell window, where `uv` is on `PATH`:
+
+```powershell
+uv tool install mcprack-sync-codex
+uvx mcprack-sync-codex configure --url https://mcprack.example.com
+uvx mcprack-sync-codex sync
+```
+
+`configure` asks for your personal API token; do not put it on the command line.
+A `sync` in a terminal offers an hourly scheduled task. To remove it:
+
+```powershell
+schtasks /Delete /TN mcprack-sync-codex /F
+```
+
+- Synced configuration: `%USERPROFILE%\.codex\config.toml` (or `%CODEX_HOME%`)
+- Tool settings, including the token: `%USERPROFILE%\.config\mcprack\client.env`
+
+These files are protected by the permissions of your user profile; there are no
+Unix file modes on Windows.
+
 ## License
 
 MIT
